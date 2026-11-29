@@ -20,14 +20,15 @@ jobs:
           python-version: '3.12'
       - run: pip install reportlab Pillow
       - run: python build_pdf.py
-      - name: Build CHIMAC NANJANG 2027 event subsite
+      - name: Build CHIMAC NANJANG 2027 KINTEX EDM K-POP subsite
         run: |
           mkdir -p public/chimac2027
-          cp -a chimac2027-source/site/. public/chimac2027/
-          cat chimac2027-source/pdf/part-* > public/chimac2027/proposal.pdf
-          echo "7422b31cb86764d84402a591a2dd25b2c794f3d5e62464c58b42eeee098572e5  public/chimac2027/proposal.pdf" | sha256sum -c -
+          cp chimac2027-kpop/site/index.html public/chimac2027/index.html
+          cat chimac2027-kpop/pdf/part-*.b64 | base64 --decode > public/chimac2027/proposal.pdf
+          echo "f89515652800c1fb3ce149fcb0fbddd3bb3498d239eb7e5127937e8cd381eefe  public/chimac2027/proposal.pdf" | sha256sum -c -
           test -s public/chimac2027/index.html
-          test -s public/chimac2027/assets/chicken.jpg
+          grep -q '킨텍스' public/chimac2027/index.html
+          grep -q 'K-POP' public/chimac2027/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
