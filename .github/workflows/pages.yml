@@ -20,6 +20,14 @@ jobs:
           python-version: '3.12'
       - run: pip install reportlab Pillow
       - run: python build_pdf.py
+      - name: Build CHIMAC NANJANG 2027 event subsite
+        run: |
+          mkdir -p public/chimac2027
+          cp -a chimac2027-source/site/. public/chimac2027/
+          cat chimac2027-source/pdf/part-* > public/chimac2027/proposal.pdf
+          echo "7422b31cb86764d84402a591a2dd25b2c794f3d5e62464c58b42eeee098572e5  public/chimac2027/proposal.pdf" | sha256sum -c -
+          test -s public/chimac2027/index.html
+          test -s public/chimac2027/assets/chicken.jpg
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
