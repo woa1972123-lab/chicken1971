@@ -37,29 +37,13 @@ jobs:
           PY
           test -s public/market-insight.html
           grep -q 'market-insight.html' public/index.html
-      - name: Build CHIMAC NANJANG event subsite with verified fallback
-        shell: bash
+      - name: Build CHIMAC NANJANG 2027 Songdo site and proposal
         run: |
-          mkdir -p public/chimac2027
-          candidate="$(mktemp -d)"
-          if cp chimac2027-kpop/site/index.html "$candidate/index.html" &&
-             (set -o pipefail; cat chimac2027-kpop/pdf/part-*.b64 | base64 --decode > "$candidate/proposal.pdf") &&
-             echo "f89515652800c1fb3ce149fcb0fbddd3bb3498d239eb7e5127937e8cd381eefe  $candidate/proposal.pdf" | sha256sum -c - &&
-             test -s "$candidate/index.html" &&
-             grep -q '킨텍스' "$candidate/index.html" &&
-             grep -q 'K-POP' "$candidate/index.html"; then
-            cp -a "$candidate/." public/chimac2027/
-          else
-            echo "::warning::Current event PDF or HTML failed validation; retaining last verified published event edition."
-            git fetch --depth=1 origin 97e183ca338d891f9f8bcfad1fe958c8cf93b7ee
-            fallback="$(mktemp -d)"
-            git archive FETCH_HEAD chimac2027-source | tar -x -C "$fallback"
-            cp -a "$fallback/chimac2027-source/site/." public/chimac2027/
-            cat "$fallback"/chimac2027-source/pdf/part-* > public/chimac2027/proposal.pdf
-            echo "7422b31cb86764d84402a591a2dd25b2c794f3d5e62464c58b42eeee098572e5  public/chimac2027/proposal.pdf" | sha256sum -c -
-            test -s public/chimac2027/index.html
-            test -s public/chimac2027/assets/chicken.jpg
-          fi
+          python build_chimac_songdo.py
+          test -s public/chimac2027/index.html
+          test -s public/chimac2027/proposal.pdf
+          grep -q '송도달빛축제공원' public/chimac2027/index.html
+          if grep -qiE '킨텍스|KINTEX|전시장|일산' public/chimac2027/index.html; then exit 1; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
