@@ -33,6 +33,12 @@ pairs=[
  ('입장권 정책, 무제한 식음료, EDM 메인 프로그램 및 K-POP 아이돌 공연, 일정, 공간·안전 운영, 스폰서 및 재원 계획을 담은 12페이지 PDF입니다.','송도달빛축제공원 개최 예정으로 수정한 12페이지 기획안입니다. 입장권·무제한 식음료·EDM 및 K-POP 공연·일정·공간·안전·재원 계획을 담았습니다.')
 ]
 for a,b in pairs:s=s.replace(a,b)
+benefit='치맥난장 2027의 모든 수익금은 사단법인 한국신체장애인복지회를 통해 장애인 복지지원과 창업지원에 전액 지원됩니다.'
+s=s.replace('<nav><a href="#ticket">','<nav><a href="#benefit">공익사업</a><a href="#ticket">',1)
+s=s.replace('<a class="btn" href="#ticket">입장권 안내</a>','<a class="btn" href="#ticket">입장권 안내</a><div style="margin-top:18px;background:#171717;color:#ffd32a;border-radius:8px;padding:15px 18px;font-weight:850">수익금 100% 공익 지원<br><span style="font-size:14px;color:#fff">'+benefit+'</span></div>',1)
+s=s.replace('<section class="section dark" id="program">','<section class="section" id="benefit"><div class="wrap"><div class="eyebrow">SOCIAL IMPACT / 100%</div><h2>함께 즐기는 축제, 함께 만드는 내일</h2><p class="notice"><strong>'+benefit+'</strong></p><div class="cards"><article class="card"><h3>장애인 복지지원</h3><p>장애인의 복지 증진과 자립을 위한 지원.</p></article><article class="card"><h3>장애인 창업지원</h3><p>장애인의 경제적 자립과 창업 기회를 위한 지원.</p></article><article class="card"><h3>수익금 전액 지원</h3><p>행사 수익금 전액을 사단법인 한국신체장애인복지회를 통해 지원하는 공익 행사입니다. 세부 정산 및 지원 방식은 주최 측과 협의 후 확정합니다.</p></article></div></div></section><section class="section dark" id="program">',1)
+s=s.replace('<p>2027년 4월 2일~4일 · 송도달빛축제공원 개최 예정</p>','<p>'+benefit+'</p><p>2027년 4월 2일~4일 · 송도달빛축제공원 개최 예정</p>',1)
+assert s.count(benefit)>=3
 assert not re.search(r'킨텍스|KINTEX|전시장|일산',s,re.I)
 (out/'index.html').write_text(s,encoding='utf-8')
 # Use the existing sponsor concept images, not invented venue photographs.
@@ -74,7 +80,7 @@ pages=[
  ('핵심 가격','입장권 10,000원. 행사장 내 제공되는 치킨과 모든 식음료를 별도 결제 없이 무제한 이용하는 기획.'),
  ('행사 일정','2027년 4월 2일(금) ~ 4월 4일(일), 총 3일. 송도달빛축제공원 개최 예정. 공원 사용 승인 및 행사 구역 확정 후 공지.'),
  ('축제 방향','대구 치맥축제의 대규모 먹거리·공연 분위기를 참고하되, 치맥난장만의 정액 입장 모델을 적용.'),
- ('공익적 가치','장애인과 비장애인이 함께 즐기는 포용형 행사. 접근 가능한 시설과 비주류 식음료 선택권 제공.')],None),
+ ('공익적 가치 및 수익금 사용',benefit+' 장애인과 비장애인이 함께 즐기는 포용형 행사.')],None),
  section('ticket','02 / TICKET'),
  ('03 / BRAND','치맥 × EDM × K-POP','옐로우·블랙의 MZ 스트리트와 EDM 무대의 강렬한 에너지를 결합.',[
  ('메인 메시지','입장료 만원! 치맥 무제한, EDM과 K-POP 아이돌 공연까지!'),
@@ -82,11 +88,11 @@ pages=[
  ('관람객 경험','치맥존과 공연존을 오가며 여유롭게 체류. 가족·청년·지역 주민이 함께 이용할 수 있는 공간.'),
  ('브랜드 확장','치맥난장 자체의 축제 정체성을 확보하고 치킨1971을 메인 스폰서로 명확히 구분.')],1),
  section('section3','04 / FOOD',0),section('program','05 / PROGRAM'),section('schedule','06 / SCHEDULE'),section('section6','07 / VENUE'),
- ('08 / FINANCE','1만원 입장 모델의 재원 설계','입장료만으로 모든 무제한 식음료 비용을 충당한다고 가정하지 않습니다.',[
+ ('08 / FINANCE','재원 설계 및 수익금 전액 지원',benefit,[
  ('입장권 매출 시나리오','유료 입장 누계 3,000명: 3,000만원 / 10,000명: 1억원 / 30,000명: 3억원. 단순 매출 가정이며 확정 예측이 아님.'),
  ('주요 수입','입장권 수입, 메인·협찬 스폰서 후원, 체험·홍보 부스 협력 수입 등. 금액 및 계약 미확정.'),
  ('주요 지출','치킨·식사·맥주·음료 원가, 운송·냉장·배식, 공원 사용·임시시설·EDM 무대·DJ 및 아이돌 섭외·음향·조명, 안전·위생·인력·보험·홍보비.'),
- ('수익성 검증','입장 수입 + 후원 등 기타 수입 ≥ 식음료 변동비 + 행사 운영비. 예상 소비량과 원가 확인 후 예산 확정.'),
+ ('수익금 사용 원칙','행사 수익금 100%를 사단법인 한국신체장애인복지회를 통해 장애인 복지지원과 창업지원에 사용. 정산 기준과 세부 지원 방식은 주최 측 협의 후 확정.'),
  ('운영 판단','예매 정원과 공급능력을 함께 설정하며, 입장료 1만원 유지에 필요한 후원금·공급계약을 먼저 확보.')],None),
  section('section8','09 / SPONSOR',2),section('section9','10 / SAFETY'),section('section10','11 / EXECUTION')]
 assert len(pages)==11 and all(p[3] for p in pages)
@@ -124,6 +130,9 @@ text('메인 스폰서 상품 콘셉트 이미지 / 행사 제공 규격 별도 
 y-=42
 for a,b in [('주최','사단법인 한국신체장애인복지회'),('주관','소셜뉴스 링크'),('제작','주식회사 파란홀딩스'),('메인 스폰서','치킨1971')]:
     text(a,M,y,12,B,bold);text(b,M+110,y,12);y-=24
+c.setFillColor(B);c.roundRect(M,53,W-2*M,68,8,fill=1,stroke=0)
+para('수익금 100% 공익 지원',M+12,111,W-2*M-24,15,Y,bold,20)
+para(benefit,M+12,88,W-2*M-24,10,HexColor('#FFFFFF'),font,13)
 text('행사장 사용 승인·티켓 세부조건·공급계약 확정 전 기획안',M,32,10,G);c.showPage()
 for i,(label,title,intro,cards,im) in enumerate(pages,2):
     c.setFillColor(P);c.rect(0,0,W,H,fill=1,stroke=0)
